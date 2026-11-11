@@ -1,4 +1,9 @@
 
+from pathlib import Path
+from django.conf import settings
+from django.http import HttpResponse
+
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
@@ -76,3 +81,20 @@ def delete_task(request, task_id):
     task.delete()
 
     return redirect('home')
+
+
+def service_worker(request):
+    file_path = (
+        settings.BASE_DIR
+        / "todo"
+        / "static"
+        / "todo"
+        / "service-worker.js"
+    )
+
+    content = file_path.read_text(encoding="utf-8")
+
+    return HttpResponse(
+        content,
+        content_type="application/javascript"
+    )

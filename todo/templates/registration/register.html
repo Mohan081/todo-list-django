@@ -1,27 +1,26 @@
-{% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Create an account to start organizing your tasks.">
-    <title>Create account | My Tasks</title>
-    <link rel="stylesheet" href="{% static 'todo/register.css' %}">
-  </head>
-  <body>
-    <main class="container" aria-labelledby="page-title">
-      <h1 id="page-title">Create Account</h1>
 
-      <form method="post" aria-label="Create an account">
+{% extends 'todo/base.html' %}
+{% load static %}
+
+{% block title %}Create Account | My Tasks{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'todo/register.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="container" aria-labelledby="page-title">
+    <h1 id="page-title">Create Account</h1>
+
+    <form method="post" aria-label="Create an account">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Create account</button>
-      </form>
+    </form>
 
-      <p>
+    <p>
         Already have an account?
         <a href="{% url 'login' %}">Sign in</a>
-      </p>
-    </main>
-  </body>
-</html>
+    </p>
+</main>
+{% endblock %}

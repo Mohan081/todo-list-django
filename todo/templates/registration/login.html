@@ -1,31 +1,32 @@
-{% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Sign in to manage your personal task list.">
-    <title>Sign in | My Tasks</title>
-    <link rel="stylesheet" href="{% static 'todo/login.css' %}">
-  </head>
-  <body>
-    <main class="container" aria-labelledby="page-title">
-      <h1 id="page-title">Welcome Back</h1>
 
-      <form method="post" aria-label="Sign in">
+{% extends 'todo/base.html' %}
+{% load static %}
+
+{% block title %}Sign in | My Tasks{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'todo/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="container" aria-labelledby="page-title">
+    <h1 id="page-title">Welcome Back</h1>
+
+    <form method="post" aria-label="Sign in">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Sign in</button>
-      </form>
+    </form>
 
-      {% if form.errors %}
-        <p role="alert" aria-live="polite">Invalid username or password. Please try again.</p>
-      {% endif %}
+    {% if form.errors %}
+        <p role="alert" aria-live="polite">
+            Invalid username or password. Please try again.
+        </p>
+    {% endif %}
 
-      <p>
+    <p>
         Don't have an account?
         <a href="{% url 'register' %}">Create one</a>
-      </p>
-    </main>
-  </body>
-</html>
+    </p>
+</main>
+{% endblock %}

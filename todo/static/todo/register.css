@@ -1,0 +1,175 @@
+/* Create account — matching registration form */
+:root {
+  color-scheme: light;
+  --page: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #26332f;
+  --muted: #6c7974;
+  --line: #dfe6e1;
+  --accent: #356e78;
+  --accent-hover: #285861;
+  --accent-soft: #e9f2f3;
+  --error: #a5443f;
+  --error-soft: #fbefed;
+  --shadow: 0 18px 45px rgba(39, 58, 49, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px 18px;
+  place-items: center;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.container {
+  width: min(100%, 460px);
+  padding: 38px 42px 32px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+h1 {
+  margin: 0 0 25px;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+form {
+  margin: 0;
+}
+
+form p {
+  margin: 0 0 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  outline: 3px solid rgba(53, 110, 120, 0.18);
+}
+
+.helptext {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 7px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(53, 110, 120, 0.24);
+  outline-offset: 3px;
+}
+
+.container > p {
+  margin: 19px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.container > p a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.container > p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.errorlist {
+  margin: 7px 0 0;
+  padding: 9px 12px 9px 30px;
+  border-radius: 5px;
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 31px 24px 25px;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

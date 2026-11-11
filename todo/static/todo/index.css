@@ -1,0 +1,267 @@
+/* My Tasks — task list page */
+:root {
+  color-scheme: light;
+  --page: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #26332f;
+  --muted: #6c7974;
+  --line: #dfe6e1;
+  --accent: #27745f;
+  --accent-hover: #1e5c4b;
+  --accent-soft: #e8f3ee;
+  --danger: #a5443f;
+  --danger-soft: #fbefed;
+  --shadow: 0 18px 45px rgba(39, 58, 49, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 20px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.container {
+  width: min(100%, 780px);
+  margin: 0 auto;
+  padding: 38px 42px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+header {
+  position: relative;
+  padding: 38px 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+header > p:first-child {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+header > form {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  margin: 0;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+header > p:last-child {
+  margin: 9px 0 0;
+  color: var(--muted);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(39, 116, 95, 0.24);
+  outline-offset: 2px;
+}
+
+header button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+header button:hover {
+  background: var(--accent-soft);
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin: 26px 0 34px;
+}
+
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.task-form input::placeholder {
+  color: #89948f;
+}
+
+.task-section h2 {
+  margin-bottom: 14px;
+  font-size: 23px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 70px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+
+.task > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.task > span.completed {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.actions form {
+  margin: 0;
+}
+
+.actions button {
+  min-height: 36px;
+  padding: 6px 11px;
+  font-size: 14px;
+}
+
+.actions button.delete {
+  border-color: #efd9d6;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.actions button.delete:hover {
+  border-color: var(--danger);
+}
+
+.empty {
+  margin: 0;
+  padding: 20px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: #fafcfb;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .container {
+    padding: 27px 20px 20px;
+  }
+
+  header {
+    padding-top: 42px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+
+  .task-form button {
+    width: 100%;
+  }
+
+  .task {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions form,
+  .actions button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

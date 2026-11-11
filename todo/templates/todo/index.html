@@ -1,0 +1,69 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A simple, personal space to organize your daily tasks.">
+    <title>My Tasks | Todo</title>
+    <link rel="stylesheet" href="{% static 'todo/index.css' %}">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <p>Welcome, {{ request.user.username }}!</p>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Log out</button>
+        </form>
+        <h1>My Tasks</h1>
+        <p>Organize your day, one task at a time.</p>
+      </header>
+
+      <main>
+        <form method="post" class="task-form" aria-label="Add a task">
+          {% csrf_token %}
+          <input
+            id="task-title"
+            type="text"
+            name="title"
+            placeholder="What needs to be done?"
+            aria-label="Task title"
+            autocomplete="off"
+            required
+          >
+          <button type="submit">+ Add task</button>
+        </form>
+
+        <section class="task-section" aria-labelledby="tasks-heading">
+          <h2 id="tasks-heading">Today's Tasks</h2>
+          {% for task in tasks %}
+            <article class="task">
+              <span class="{% if task.completed %}completed{% endif %}">
+                {{ task.title }}
+              </span>
+              <div class="actions" aria-label="Actions for {{ task.title }}">
+                <form method="post" action="{% url 'complete_task' task.id %}">
+                  {% csrf_token %}
+                  <button type="submit" aria-label="{% if task.completed %}Mark {{ task.title }} incomplete{% else %}Complete {{ task.title }}{% endif %}">
+                    {% if task.completed %}Undo{% else %}Complete{% endif %}
+                  </button>
+                </form>
+                <form method="post" action="{% url 'delete_task' task.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="delete" aria-label="Delete {{ task.title }}">
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </article>
+          {% empty %}
+            <p class="empty">No tasks yet. Add your first task!</p>
+          {% endfor %}
+        </section>
+      </main>
+
+      <footer>Built with Django</footer>
+    </div>
+  </body>
+</html>
